@@ -58,6 +58,7 @@ for c1 in currencies_list:
         if c1 != c2:
 
             exchange_rate_paths = nx.all_simple_paths(g, source=c1, target=c2)
+            print(f"Paths from {c1} to {c2}")
 
             greatest_path_to = 0.0
             path_weight_to = 1.0
@@ -69,7 +70,7 @@ for c1 in currencies_list:
                     print(g[path[i]] [path[i+1]] ['weight'])
                     path_weight_to *= g[path[i]] [path[i+1]] ['weight']
                     i += 1
-                print("Path_weight: ", path_weight)
+                # print("Path_weight: ", path_weight)
                 if path_weight_to > greatest_path_to:
                     greatest_path_to = path_weight_to
                 path_weight_to = 1.0
@@ -86,7 +87,7 @@ for c1 in currencies_list:
                     print(g[path[i]] [path[i+1]] ['weight'])
                     path_weight_from *= g[path[i]] [path[i+1]] ['weight']
                     i += 1
-                print("Path_weight: ", path_weight)
+                # print("Path_weight: ", path_weight)
                 if path_weight_from > greatest_path_from:
                     greatest_path_from = path_weight_from
                 path_weight_from = 1.0
