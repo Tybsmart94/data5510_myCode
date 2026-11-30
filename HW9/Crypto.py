@@ -16,25 +16,23 @@ currencies_list = ("xrp", "bch", "eos", "ltc", "eth", "btc")
 
 results = get(url)
 json_results = results.json()
-print(json_results)
+# print(json_results)
 
 rates = []
 
 i = 0
 
 for row in json_results:
-    print(f"{ids_list[i]} exchange rates:")
+    # print(f"{ids_list[i]} exchange rates:")
     j = 0
     exchanges = []
     for token in json_results[row]:
-        print(f"to {ids_list[j]} {json_results[row][token]}")
+        # print(f"to {ids_list[j]} {json_results[row][token]}")
         exchanges.append(json_results[row][token])
         j += 1
     i += 1
     rates.append(exchanges)
     print()
-
-print(rates)
 
 g = nx.DiGraph()
 edges = []
@@ -45,7 +43,7 @@ for c1 in currencies_list:
     for c2 in currencies_list:
         if c1 != c2:
             edges.append((c1, c2, rates[i][j]))
-            print("adding edge: ", c1, c2, rates[i][j])
+            # print("adding edge: ", c1, c2, rates[i][j])
         j +=1
     i += 1
 
@@ -53,41 +51,47 @@ g.add_weighted_edges_from(edges)
 
 # print(g.nodes)
 
-exchange_rate_paths = nx.all_simple_paths(g, source="USD", target="EUR")
+i = 0
+for c1 in currencies_list:
+    j = 0
+    for c2 in currencies_list:
+        if c1 != c2:
 
-greatest_path_to = 0.0
-path_weight_to = 1.0
-for path in exchange_rate_paths:
-    print("path: ", path)
-    i = 0
-    for i in range(len(path)-1):
-        print(path[i],path[i+1],end=" ")
-        print(g[path[i]] [path[i+1]] ['weight'])
-        path_weight_to *= g[path[i]] [path[i+1]] ['weight']
-        i += 1
-    print("Path_weight: ", path_weight)
-    if path_weight_to > greatest_path_to:
-        greatest_path_to = path_weight_to
-    path_weight_to = 1.0
+            exchange_rate_paths = nx.all_simple_paths(g, source=c1, target=c2)
 
-exchange_rate_paths = nx.all_simple_paths(g, source="EUR", target="USD")
+            greatest_path_to = 0.0
+            path_weight_to = 1.0
+            for path in exchange_rate_paths:
+                print("path: ", path)
+                i = 0
+                for i in range(len(path)-1):
+                    print(path[i],path[i+1],end=" ")
+                    print(g[path[i]] [path[i+1]] ['weight'])
+                    path_weight_to *= g[path[i]] [path[i+1]] ['weight']
+                    i += 1
+                print("Path_weight: ", path_weight)
+                if path_weight_to > greatest_path_to:
+                    greatest_path_to = path_weight_to
+                path_weight_to = 1.0
 
-greatest_path_from = 1.0
-path_weight_from = 1.0
-for path in exchange_rate_paths:
-    print("path: ", path)
-    i = 0
-    for i in range(len(path)-1):
-        print(path[i],path[i+1],end=" ")
-        print(g[path[i]] [path[i+1]] ['weight'])
-        path_weight_from *= g[path[i]] [path[i+1]] ['weight']
-        i += 1
-    print("Path_weight: ", path_weight)
-    if path_weight_from > greatest_path_from:
-        greatest_path_from = path_weight_from
-    path_weight_from = 1.0
+            exchange_rate_paths = nx.all_simple_paths(g, source=c2, target=c1)
 
-greatest_cycle = greatest_path_from * greatest_path_to
-print("Greatest path to: ", greatest_path_to)
-print("Greatest path from: ", greatest_path_from)
-print("Greatest cycle: ", greatest_cycle)
+            greatest_path_from = 1.0
+            path_weight_from = 1.0
+            for path in exchange_rate_paths:
+                print("path: ", path)
+                i = 0
+                for i in range(len(path)-1):
+                    print(path[i],path[i+1],end=" ")
+                    print(g[path[i]] [path[i+1]] ['weight'])
+                    path_weight_from *= g[path[i]] [path[i+1]] ['weight']
+                    i += 1
+                print("Path_weight: ", path_weight)
+                if path_weight_from > greatest_path_from:
+                    greatest_path_from = path_weight_from
+                path_weight_from = 1.0
+
+            greatest_cycle = greatest_path_from * greatest_path_to
+            print("Greatest path to: ", greatest_path_to)
+            print("Greatest path from: ", greatest_path_from)
+            print("Greatest cycle: ", greatest_cycle)
