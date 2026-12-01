@@ -1,7 +1,4 @@
-## Get info from https://api.coingecko.com/api/v3/simple/price?ids=ethereum,bitcoin&vs_currencies=eth,btc
-## You will lose points if you don't pull Cardano, use Try and Except to handle when Cardano isn't there
-## "Cardano will have edges coming from it, but no edges going to it"
-
+##Imports
 import networkx as nx
 from networkx.classes.function import path_weight
 
@@ -9,17 +6,21 @@ import json
 import time
 from requests import get, post
 
-##add "Cardano" and "ada" back to the three variables below in the second position
-url = "https://api.coingecko.com/api/v3/simple/price?ids=ripple,bitcoin-cash,eos,bitcoin,litecoin,ethereum,&vs_currencies=xrp,bch,eos,btc,ltc,eth"
-ids_list = ["ripple", "bitcoin-cash", "eos", "bitcoin", "litecoin", "ethereum"]
-currencies_list = ("xrp", "bch", "eos", "btc", "ltc", "eth")
+##For real Variables
+url = "https://api.coingecko.com/api/v3/simple/price?ids=ripple,bitcoin-cash,eos,bitcoin,litecoin,ethereum,cardano&vs_currencies=xrp,bch,eos,btc,ltc,eth,ada"
+ids_list = ["ripple", "bitcoin-cash", "eos", "bitcoin", "litecoin", "ethereum", "cardano"]
+currencies_list = ("xrp", "bch", "eos", "btc", "ltc", "eth", "ada")
+
+##Testing Variables
 # url = "https://api.coingecko.com/api/v3/simple/price?ids=litecoin,ethereum,bitcoin&vs_currencies=ltc,eth,btc"
 # ids_list = ["litecoin", "ethereum", "bitcoin"]
 # currencies_list = ["ltc", "eth", "btc"]
 
+##Puts results in a dictionary
 results = get(url)
 json_results = results.json()
 
+##Iterates through the dictionary to make a list of lists that contain all exchange rates
 rates = []
 
 i = 0
@@ -31,8 +32,8 @@ for row in json_results:
         j += 1
     i += 1
     rates.append(exchanges)
-    print()
 
+##Creates actual graph
 g = nx.DiGraph()
 edges = []
 
@@ -41,56 +42,67 @@ for c1 in currencies_list:
     j = 0
     for c2 in currencies_list:
         if c1 != c2:
-            edges.append((c1, c2, rates[i][j]))
+            try:
+                edges.append((c1, c2, rates[i][j]))
+            except:
+                print("No edges to add")
         j +=1
     i += 1
 
 g.add_weighted_edges_from(edges)
-print(rates)
 
+
+##Variables needed for final output
+path_factor_list = []
+best_path = ""
+best_reverse = ""
+worst_path = ""
+worst_reverse = ""
+
+##Full analysis
 i = 0
 for c1 in currencies_list:
     j = 0
     for c2 in currencies_list:
         if c1 != c2:
-            exchange_rate_paths = nx.all_simple_paths(g, source=c1, target=c2)
-            print(f"All paths from {c1} to {c2}")
+            try:
+                exchange_rate_paths = nx.all_simple_paths(g, source=c1, target=c2)
+                print(f"All paths from {c1} to {c2}")
 
-
-            greatest_path_to = 0.0
-            path_weight_to = 1.0
-            for path in exchange_rate_paths:
-                print("path: ", path, end=" ")
-                i = 0
-                for i in range(len(path)-1):
-                    # print(path[i],path[i+1],end=" ")
-                    # print(g[path[i]] [path[i+1]] ['weight'])
-                    path_weight_to *= g[path[i]] [path[i+1]] ['weight']
-                    i += 1
-                print(path_weight_to)
-                if path_weight_to > greatest_path_to:
-                    greatest_path_to = path_weight_to
                 path_weight_to = 1.0
+                path_weight_from = 1.0
+                for path in exchange_rate_paths:
+                    print(path, end=" ")
+                    i = 0
+                    for i in range(len(path)-1):
+                        path_weight_to *= g[path[i]] [path[i+1]] ['weight']
+                        i += 1
+                    print(path_weight_to)
 
-            exchange_rate_paths = nx.all_simple_paths(g, source=c2, target=c1)
-            print(f"All paths from {c2} to {c1}")
+                    reverse = path[::-1]
+                    print(reverse, end=" ")
+                    i = 0
+                    for i in range(len(reverse)-1):
+                        path_weight_from *= g[reverse[i]] [reverse[i+1]] ['weight']
+                        i += 1
+                    print(path_weight_from)
+                    path_factor = path_weight_to * path_weight_from
+                    print(path_factor)
+                    path_factor_list.append(path_factor)
+                    if path_factor == max(path_factor_list):
+                        best_path = path
+                        best_reverse = reverse
+                    if path_factor == min(path_factor_list):
+                        worst_path = path
+                        worst_reverse = reverse
+                    print()
+            except:
+                print("No edges to find")
 
-            greatest_path_from = 1.0
-            path_weight_from = 1.0
-            for path in exchange_rate_paths:
-                print("path: ", path, end=" ")
-                i = 0
-                for i in range(len(path)-1):
-                    # print(path[i],path[i+1],end=" ")
-                    # print(g[path[i]] [path[i+1]] ['weight'])
-                    path_weight_from *= g[path[i]] [path[i+1]] ['weight']
-                    i += 1
-                print(path_weight_from)
-                if path_weight_from > greatest_path_from:
-                    greatest_path_from = path_weight_from
-                path_weight_from = 1.0             
-
-greatest_cycle = greatest_path_from * greatest_path_to
-print("Greatest path to: ", greatest_path_to)
-print("Greatest path from: ", greatest_path_from)
-print("Greatest cycle: ", greatest_cycle)
+##FINAL OUTPUT
+print()
+print("Highest Paths Weight Factor: ", max(path_factor_list))
+print("Paths: ", best_path, best_reverse)
+print()
+print("Lowest Paths Weight Factor: ", min(path_factor_list))
+print("Paths: ", worst_path, worst_reverse)
