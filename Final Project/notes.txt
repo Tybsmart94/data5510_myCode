@@ -1,0 +1,31 @@
+the keys are good forever, you don't need to worry about regenerating them
+
+Field	Meaning (These are for /bars)
+o	Opening price
+h	Highest price
+l	Lowest price
+c	Closing price
+v	Trading volume
+t	Timestamp
+vw	Volume-weighted average price
+
+Field	Meaning	Example (These are for /trades)
+t	Timestamp	2026-12-08T15:30:00Z
+x	Exchange code	Q
+p	Trade price	450.25
+s	Trade size (number of shares)	100
+c	Trade condition flags	["@"]
+i	Trade ID	123456
+z	Tape identifier	C
+u	Trade correction status (optional)	corrected
+
+Field	Meaning	Explanation (These are for /quoates)
+t	Timestamp	When the quote was recorded
+ax	Ask Exchange	Exchange offering the shares for sale
+ap	Ask Price	Lowest displayed selling price
+as	Ask Size	Number of shares available at the ask
+bx	Bid Exchange	Exchange offering to buy shares
+bp	Bid Price	Highest displayed buying price
+bs	Bid Size	Number of shares available at the bid
+c	Conditions	Flags describing the quote
+z	Tape	Market tape identifier 
