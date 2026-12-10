@@ -1,23 +1,14 @@
-the keys are good forever, you don't need to worry about regenerating them
-
-Field	Meaning (These are for /bars)
-o	Opening price
-h	Highest price
-l	Lowest price
-c	Closing price
-v	Trading volume
-t	Timestamp
-vw	Volume-weighted average price
-
+Checklist:
 -----------You must choose at least 10 stocks-----------
 -----------Your analysis must include 3 trading strategies-----------
-Your program should implement short selling
-Your program should save the data in csv files
-Your program should be able to save new data into the files
-If your program detects a buy signal or sell signal on the last day in the data, print a message like “You should <buy or sell> this stock today”
-Store your results to your strategy in a results.json, and specifically identify which stock and strategy made the most profit.
+-----------Your program should implement short selling-----------
+-----------Your program should save the data in csv files-----------
+-----------Your program should be able to save new data into the files-----------
+-----------If your program detects a buy signal or sell signal on the last day in the data, print a message like “You should <buy or sell> this stock today”-----------
+-----------Store your results to your strategy in a results.json, and specifically identify which stock and strategy made the most profit.-----------
 Your program must submit paper orders (not real orders) to an alpaca paper trading account
 Your program must run every weekday at 9amET, using crontab on your Linux server.  https://askubuntu.com/questions/2368/how-do-i-set-up-a-cron-job
 
-for shorting:
-if you sell first 
+for the submitting paper orders I need to pick one strat and add the logic within the "You should sell this" code
+
+for the daily run thing I need to copy this /home/ubuntu/data5510_myCode/Final Project/FinalProject.py into chat and ask it how I can implement crontab in it

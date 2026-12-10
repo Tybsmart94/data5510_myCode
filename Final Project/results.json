@@ -1,0 +1,52 @@
+{
+    "TSLA": {
+        "simple_moving_average": 633.86,
+        "mean_reversion": 407.13,
+        "gap_trading": -17.13
+    },
+    "AAPL": {
+        "simple_moving_average": 136.2,
+        "mean_reversion": 62.19,
+        "gap_trading": 10.71
+    },
+    "MSFT": {
+        "simple_moving_average": -326.74,
+        "mean_reversion": -600.64,
+        "gap_trading": -111.48
+    },
+    "NVDA": {
+        "simple_moving_average": -678.46,
+        "mean_reversion": -759.01,
+        "gap_trading": -0.88
+    },
+    "AMZN": {
+        "simple_moving_average": 123.83,
+        "mean_reversion": 67.67,
+        "gap_trading": 56.36
+    },
+    "GOOGL": {
+        "simple_moving_average": -255.35,
+        "mean_reversion": -496.04,
+        "gap_trading": -21.65
+    },
+    "META": {
+        "simple_moving_average": -649.04,
+        "mean_reversion": -567.06,
+        "gap_trading": -49.75
+    },
+    "COST": {
+        "simple_moving_average": 1759.67,
+        "mean_reversion": 724.26,
+        "gap_trading": 39.15
+    },
+    "WMT": {
+        "simple_moving_average": 105.62,
+        "mean_reversion": 248.72,
+        "gap_trading": -6.23
+    },
+    "NFLX": {
+        "simple_moving_average": -188.89,
+        "mean_reversion": -138.42,
+        "gap_trading": -5.3
+    }
+}
