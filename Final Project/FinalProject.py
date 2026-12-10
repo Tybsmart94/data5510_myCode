@@ -124,7 +124,7 @@ def simple_moving_average(prices):
     return final_profit
 
 #Does a mean reversion analysis of a price list
-def mean_reversion(prices):#, ticker, quantity=1):
+def mean_reversion(prices, ticker, quantity=1):
     counter = 0
     total_profit = 0
     buy = 0
@@ -149,7 +149,7 @@ def mean_reversion(prices):#, ticker, quantity=1):
                 #Sends out message if the last value should be bought
                 if counter == final_item and price < avg * .98:
                     print("MEAN REVERSION: You should buy this stock", price)
-                    #submit_paper_order(ticker, "buy", quantity)
+                    submit_paper_order(ticker, "buy", quantity)
             
             #Sells if the current price is greater than the average
             elif price > avg * 1.02:
@@ -163,7 +163,7 @@ def mean_reversion(prices):#, ticker, quantity=1):
                 #Sends out message if the last value should be sold
                 if counter == final_item and price > avg * 1.02:
                     print("MEAN REVERSION: You should sell this stock", price)
-                    #submit_paper_order(ticker, "sell", quantity)
+                    submit_paper_order(ticker, "sell", quantity)
             
             #Passes if the current price is equal to the average
             else:
@@ -290,7 +290,7 @@ for ticker in tickers:
     print(ticker + ":")
     #Gets the final results stored into callable variables
     sma_final = simple_moving_average(prices)
-    mr_final = mean_reversion(prices)
+    mr_final = mean_reversion(prices, ticker, 1)
     gt_final = gap_trading(data) #This strategy still uses the dictionary because it needs both opening and closing prices whereas the others just need closing
     print() #Just to split up each stock
 
