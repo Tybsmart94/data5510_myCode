@@ -54,7 +54,6 @@ def get_prices(dictionary):
 
 #Saves the prices into csv files
 def save_prices(prices, filepath):
-
     json.dump(prices, open(filepath, "w"), indent=4)
 
 #Submits an order to my alpaca account

@@ -9,6 +9,7 @@ Checklist:
 -----------Your program must submit paper orders (not real orders) to an alpaca paper trading account-----------
 -----------Your program must run every weekday at 9amET, using crontab on your Linux server-----------
 
-RUN THESE WHEN YOU BOOT UP IN THE MORNING:
-crontab -l (You want to see the code that you pasted into here at the bottom)
-sudo systemctl status cron (You want to see that this is Active(running))
+AI Disclosure Statement:
+I utilized AI in this course to help with debugging on a few things. I also used it to help me understand the alpaca API better, specifically in the get_dict and submit_paper_order functions as well as the code beneath the import statements. Of course I also used it to help me with the crontab stuff like you told me to do. Other than those big things though, it was just small stuff like helping me understand how gap trading works and little things within code.
+
+Run this to prove that your crontab works: sudo systemctl status cron
